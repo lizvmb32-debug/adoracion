@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#9560c8">
+<title>ADORACIÓN</title>
+
+<style>
+:root{
+ --bg:#f8f4ff;--panel:#fff;--panel2:#eee5fa;
+ --text:#302440;--muted:#796b89;--primary:#9863c9;
+ --primary2:#6c3e9c;--border:#e7daf4;--shadow:0 5px 20px #4b286015;
+ --ok:#2e8b57;--header-h:76px;
+}
+body.dark{
+ --bg:#171329;--panel:#251c3a;--panel2:#35264f;
+ --text:#f5eeff;--muted:#bcaed1;--primary:#bd8bea;
+ --primary2:#d0a8ff;--border:#49365e;--shadow:0 5px 20px #0003;
+ --ok:#4ec98a;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;transition:.2s;
+}
+header{
+ position:sticky;top:0;z-index:10;background:var(--panel);
+ padding:14px 18px;min-height:var(--header-h);box-shadow:var(--shadow);
+ display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:var(--primary)}
+.logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted)}
+.header-actions{display:flex;gap:8px}
+button,.btn{
+ border:0;border-radius:13px;padding:11px 15px;
+ background:var(--primary);color:white;font-weight:bold;
+ cursor:pointer;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+}
+button.secondary,.btn.secondary{background:var(--panel2);color:var(--primary2)}
+button.ok{background:var(--ok);color:white}
+button:active{transform:scale(.97)}
+nav{
+ display:flex;gap:8px;overflow-x:auto;padding:12px;
+ background:var(--panel);position:sticky;top:var(--header-h);z-index:9;
+ scrollbar-width:none;border-bottom:1px solid var(--border);
+}
+nav button{white-space:nowrap;background:var(--panel2);color:var(--primary2)}
+nav button.active{background:var(--primary);color:white}
+main{max-width:1050px;margin:auto;padding:18px 15px 100px}
+.page{display:none}.page.active{display:block}
+.hero{
+ padding:30px 25px;border-radius:25px;color:white;
+ background:linear-gradient(135deg,#bd91e9,#7942a5);
+ box-shadow:var(--shadow);margin-bottom:18px;
+}
+.hero .tag{background:#ffffff38;border-radius:30px;padding:8px 12px;font-size:12px;font-weight:bold}
+.hero h1{font-size:30px;margin:25px 0 12px}
+.hero p{line-height:1.6;color:#f7edff}
+h2{font-size:22px;color:var(--primary);margin:25px 0 14px}
+h3{margin:8px 0}
+p{line-height:1.55}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:19px;padding:17px;margin-bottom:13px;
+ box-shadow:var(--shadow);
+}
+.card p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.tile{
+ min-height:145px;border-radius:20px;padding:18px;
+ background:var(--panel);border:1px solid var(--border);
+ box-shadow:var(--shadow);cursor:pointer;
+}
+.tile .art{
+ height:95px;border-radius:15px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:45px;background:linear-gradient(135deg,#d7b7f4,#8954bb);
+ margin-bottom:12px;
+}
+.tile strong{font-size:17px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.space{justify-content:space-between}
+input,textarea,select{
+ width:100%;padding:13px;border-radius:12px;
+ border:1px solid var(--border);background:var(--bg);
+ color:var(--text);font:inherit;margin:7px 0 12px;
+}
+textarea{min-height:100px;resize:vertical}
+.letter-area{min-height:190px;line-height:1.65}
+label{font-size:13px;font-weight:bold}
+.media-cover{
+ height:150px;border-radius:15px;background:linear-gradient(135deg,#d9b8f5,#7441a1);
+ display:flex;align-items:center;justify-content:center;font-size:48px;
+ margin-bottom:12px;
+}
+.media-card audio,.media-card video{width:100%;margin-top:10px}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:15px;background:#111}
+.verse-box{
+ background:var(--panel2);border-left:4px solid var(--primary);
+ padding:16px 18px;border-radius:12px;font-size:18px;line-height:1.55;
+ color:var(--text);margin:10px 0 8px;
+}
+.badge{font-size:11px;padding:6px 9px;border-radius:20px;background:var(--panel2);color:var(--primary2)}
+.badge.sunday{background:#9863c924;color:var(--primary2);font-weight:bold}
+.badge.pending{background:#d98a2b24;color:#a85d00;font-weight:bold}
+body.dark .badge.pending{color:#ffbe6b}
+.comments-box{
+ margin-top:14px;padding-top:12px;
+ border-top:1px solid var(--border);
+}
+.comment-item{
+ background:var(--panel2);border-radius:12px;padding:11px 13px;margin-bottom:8px;
+}
+.comment-item p{margin:6px 0 0;color:var(--text);font-size:14px}
+.notice{
+ background:var(--panel2);border-left:4px solid var(--primary);
+ border-radius:12px;padding:13px 15px;margin-bottom:13px;font-size:13px;
+}
+.letter-body{
+ white-space:pre-wrap;color:var(--text);line-height:1.65;margin:10px 0 0;
+}
+.toast{
+ position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+ background:var(--panel);color:var(--text);border:1px solid var(--primary);
+ box-shadow:var(--shadow);padding:11px 18px;border-radius:14px;
+ z-index:50;font-size:13px;font-weight:bold;
+}
+.empty{text-align:center;padding:35px 15px;color:var(--muted)}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+.hidden{display:none!important}
+.danger{background:#b94c65}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">ADORACIÓN<small>CRECER EN SU PALABRA</small></div>
+ <div class="header-actions">
+  <button class="secondary" onclick="toggleTheme()" id="themeBtn">🌙</button>
+ </div>
+</header>
+
+<nav id="navigation">
+ <button class="active" data-page="inicio">🏠 Inicio</button>
+ <button data-page="mision">📖 Misión QT</button>
+ <button data-page="predicacion">🎙️ Predicación</button>
+ <button data-page="testimonios">💬 Testimonios</button>
+ <button data-page="cartas">✉️ Cartas a Dios</button>
+ <button data-page="favoritos">♥ Favoritos</button>
+ <button data-page="flujo">📤 Flujo dominical</button>
+</nav>
+
+<main>
+
+<!-- INICIO -->
+<section class="page active" id="inicio">
+ <div class="hero">
+  <span class="tag">TU MOMENTO CON DIOS</span>
+  <h1>Alimentá tu espíritu cada día.</h1>
+  <p>Escuchá, aprendé y descubrí contenido que fortalezca tu fe.</p>
+  <button class="secondary" onclick="showPage('mision')">📖 Ir a Misión QT</button>
+ </div>
+
+ <div class="card">
+  <div class="row space">
+   <span class="badge sunday">Versículo del día</span>
+   <span class="small muted" id="dailyVerseRef">Salmos 119:105</span>
+  </div>
+  <div class="verse-box" id="dailyVerseText">“Lámpara es a mis pies tu palabra, y lumbrera a mi camino.”</div>
+  <div class="row space">
+   <span class="small muted" id="dailyVerseDate">Hoy</span>
+   <button class="secondary" type="button" onclick="cycleDailyVerse()">Siguiente versículo →</button>
+  </div>
+ </div>
+
+ <div class="card row">
+  <div style="font-size:35px">🌱</div>
+  <div style="flex:1">
+   <h3>Devocional diario Misión QT</h3>
+   <p class="muted">Disfrutá los videos de Dream QT directamente desde YouTube.</p>
+  </div>
+  <button onclick="showPage('mision')">Explorar</button>
+ </div>
+
+ <div class="card row">
+  <div style="font-size:35px">🎙️</div>
+  <div style="flex:1">
+   <h3>Predicación dominical</h3>
+   <p class="muted">Mensaje semanal para escuchar o ver en domingo.</p>
+  </div>
+  <button onclick="showPage('predicacion')">Escuchar</button>
+ </div>
+
+ <div class="card row">
+  <div style="font-size:35px">💬</div>
+  <div style="flex:1">
+   <h3>Testimonios de fe</h3>
+   <p class="muted">Leé historias reales y dejá un comentario de ánimo.</p>
+  </div>
+  <button onclick="showPage('testimonios')">Ver</button>
+ </div>
+
+ <h2>Explorá nuestro contenido</h2>
+ <div class="grid">
+  <div class="tile" onclick="showPage('mision')"><div class="art">📖</div><strong>Misión QT</strong><p class="muted">Tu encuentro diario con Dios.</p></div>
+  <div class="tile" onclick="showPage('predicacion')"><div class="art">🎙️</div><strong>Predicación</strong><p class="muted">Serie dominical semanal.</p></div>
+  <div class="tile" onclick="showPage('cartas')"><div class="art">✉️</div><strong>Cartas a Dios</strong><p class="muted">Tu diario privado de oración.</p></div>
+  <div class="tile" onclick="showPage('testimonios')"><div class="art">💬</div><strong>Testimonios</strong><p class="muted">Historias y comentarios.</p></div>
+ </div>
+</section>
+
+<!-- MISIÓN QT -->
+<section class="page" id="mision">
+ <div class="hero">
+  <span class="tag">DEVOCIONAL CRISTIANO DIARIO</span>
+  <h1>Misión QT</h1>
+  <p>Un encuentro diario con la Palabra de Dios a través de Dream QT.</p>
+  <button class="secondary" onclick="openChannel()">▶ Visitar canal de YouTube</button>
+ </div>
+
+ <div class="card">
+  <div class="row space">
+   <div>
+    <h2 style="margin:0">Dream QT</h2>
+    <p class="muted small">Dream QT, Mission QT - devocional cristiano diario</p>
+   </div>
+   <span class="badge">YouTube</span>
+  </div>
+  <p>Mirá los devocionales diarios directamente en el canal oficial de YouTube.</p>
+  <button onclick="openChannel()">Abrir canal oficial ↗</button>
+ </div>
+
+ <div id="qtPlayerBox" class="card hidden">
+  <div class="row space">
+   <h3 id="qtPlayingTitle" style="margin:0">Reproduciendo</h3>
+   <div class="row">
+    <a id="qtExternalLink" class="btn secondary" href="#" target="_blank" rel="noopener">Abrir en YouTube ↗</a>
+    <button class="secondary" onclick="closeQTPlayer()">Cerrar</button>
+   </div>
+  </div>
+  <div id="qtPlayer" style="margin-top:10px"></div>
+ </div>
+
+ <h2>Devocionales guardados</h2>
+ <div id="qtVideos"></div>
+</section>
+
+<!-- PREDICACIÓN DOMINICAL -->
+<section class="page" id="predicacion">
+ <div class="hero">
+  <span class="tag">SERIE SEMANAL · DOMINICAL</span>
+  <h1>Predicación</h1>
+  <p>Mensaje principal de cada domingo y archivo de semanas anteriores.</p>
+ </div>
+
+ <div class="card" id="sundaySpotlight">
+  <div class="row space">
+   <div>
+    <span class="badge sunday">Domingo destacada</span>
+    <h2 id="sundayTitle" style="margin:8px 0 4px">Esperando predicación dominical</h2>
+    <p class="small muted" id="sundayMeta" style="margin:0">Cuando se publique una predicación desde el flujo dominical, aparecerá aquí.</p>
+   </div>
+  </div>
+  <div id="sundayPlayer" style="margin-top:12px"></div>
+ </div>
+
+ <div class="row space">
+  <h2 style="margin:0">Archivo semanal</h2>
+  <select id="sundayFilter" onchange="renderPreachings()" style="max-width:240px;margin:0">
+   <option value="Todos">Todas las semanas</option>
+   <option value="Domingo actual">Domingo actual</option>
+   <option value="Archivo">Archivo</option>
+  </select>
+ </div>
+ <div class="grid" id="preachingList" style="margin-top:12px"></div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section class="page" id="testimonios">
+ <div class="hero">
+  <span class="tag">COMUNIDAD DE FE</span>
+  <h1>Testimonios</h1>
+  <p>Historias de paz, provisión y transformación. Leé y dejá un comentario.</p>
+ </div>
+
+ <div class="card">
+  <h3>Compartí tu testimonio</h3>
+  <label for="testAuthor">Nombre o inicial</label>
+  <input id="testAuthor" placeholder="Ej.: Valeria M.">
+  <label for="testCategory">Categoría</label>
+  <select id="testCategory">
+   <option>Sanidad</option>
+   <option>Provisión</option>
+   <option>Paz</option>
+   <option>Transformación</option>
+  </select>
+  <label for="testBody">Tu testimonio</label>
+  <textarea id="testBody" placeholder="Contá brevemente lo que Dios hizo..."></textarea>
+  <button onclick="addTestimony()">Publicar testimonio</button>
+ </div>
+
+ <div id="testimonyList"></div>
+</section>
+
+<!-- CARTAS PERSONALES A DIOS (PRIVADAS / SOLO EN ESTE DISPOSITIVO) -->
+<section class="page" id="cartas">
+ <div class="hero">
+  <span class="tag">DIARIO PRIVADO</span>
+  <h1>Cartas a Dios</h1>
+  <p>Un espacio íntimo para escribir lo que sentís, agradecer o pedir. Solo vos podés ver estas cartas en este dispositivo.</p>
+ </div>
+
+ <div class="notice">
+  <strong>Privacidad local:</strong> estas cartas no se publican en Testimonios ni tienen botón de compartir. Se guardan únicamente en el almacenamiento local de este navegador (y en tu respaldo JSON si decidís exportarlo).
+ </div>
+
+ <div class="card">
+  <div class="row space">
+   <h3 id="letterFormTitle" style="margin:0">Escribir una carta</h3>
+   <span class="badge" id="letterEditBadge" style="display:none">Editando</span>
+  </div>
+  <input type="hidden" id="letterEditId">
+  <label for="letterTitle">Asunto o encabezado</label>
+  <input id="letterTitle" placeholder="Ej.: Gracias por este mes / Lo que me pesa hoy">
+  <label for="letterDate">Fecha</label>
+  <input id="letterDate" type="date">
+  <label for="letterBody">Tu carta</label>
+  <textarea id="letterBody" class="letter-area" placeholder="Querido Padre..."></textarea>
+  <div class="row">
+   <button onclick="saveLetter()">Guardar carta</button>
+   <button class="secondary" type="button" onclick="resetLetterForm()">Limpiar</button>
+  </div>
+ </div>
+
+ <div class="row space">
+  <h2 style="margin:0">Mis cartas guardadas (<span id="letterCount">0</span>)</h2>
+  <input id="letterSearch" oninput="renderLetters()" placeholder="Buscar en mis cartas..." style="max-width:260px;margin:0">
+ </div>
+ <div id="letterList" style="margin-top:12px"></div>
+</section>
+
+<!-- FAVORITOS -->
+<section class="page" id="favoritos">
+ <div class="hero"><span class="tag">TU COLECCIÓN</span><h1>Favoritos ♥</h1><p>Guardá las predicaciones que querés volver a escuchar.</p></div>
+ <div id="favoriteList"></div>
+</section>
+
+<!-- FLUJO DOMINICAL -->
+<section class="page" id="flujo">
+ <div class="hero">
+  <span class="tag">ENVÍO Y PUBLICACIÓN</span>
+  <h1>Flujo dominical</h1>
+  <p>Paso 1: envío de la predicación. Paso 2: revisión pastoral. Paso 3: publicación en este dispositivo o respaldo.</p>
+ </div>
+
+ <div class="notice">
+  <strong>Aviso de arquitectura:</strong> este HTML no tiene autenticación de servidor ni bloqueo real por contraseña. Usá esta sección como <strong>bandeja de envío y revisión local</strong> o exportá la ficha para enviarla por canal privado a los pastores principales.
+ </div>
+
+ <div class="card">
+  <h3>Paso 1 · Registrar envío de predicación</h3>
+  <label for="subSpeaker">Pastor o predicador</label>
+  <input id="subSpeaker" placeholder="Ej.: Pastor Juan Pérez">
+  <label for="subTitle">Título del mensaje</label>
+  <input id="subTitle" placeholder="Ej.: Caminar en luz">
+  <label for="subDate">Fecha dominical</label>
+  <input id="subDate" type="date">
+  <label for="subFormat">Formato</label>
+  <select id="subFormat">
+   <option value="audio">Audio (MP3/M4A)</option>
+   <option value="video">Video (MP4/WEBM)</option>
+  </select>
+  <label for="subLinkOrNotes">Enlace externo (YouTube o MP3/MP4 directo) o notas (opcional)</label>
+  <input id="subLinkOrNotes" placeholder="https://www.youtube.com/watch?v=... o https://.../audio.mp3">
+  <label for="subFile">Archivo local para previsualizar/publicar (opcional, hasta 15 MB)</label>
+  <input id="subFile" type="file" accept="audio/*,video/*">
+  <div class="row">
+   <button class="secondary" onclick="submitForReview()">Enviar a revisión pastoral</button>
+   <button onclick="copySubmissionBrief()">Copiar ficha para WhatsApp/Drive</button>
+  </div>
+ </div>
+
+ <h2>Paso 2 · Cola de revisión pastoral</h2>
+ <div id="pendingList"></div>
+
+ <h2>Paso 3 · Predicaciones publicadas en este dispositivo</h2>
+ <div id="publishedList"></div>
+
+ <div class="card">
+  <h3>Respaldo JSON</h3>
+  <p class="small muted">Exportá o importá testimonios, cartas privadas, cola de envío y metadatos de predicación.</p>
+  <div class="row">
+   <button class="secondary" onclick="exportBackup()">Exportar respaldo JSON</button>
+   <label class="btn secondary" style="margin:0;cursor:pointer">
+    Importar JSON <input type="file" accept="application/json" style="display:none" onchange="importBackup(event)">
+   </label>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<div id="toast" class="toast hidden"></div>
+<footer>ADORACIÓN · Un espacio para crecer en la Palabra de Dios 💜</footer>
+
+<script>
+const CHANNEL_URL="https://www.youtube.com/@Dream-MissionQTdevocional";
+const KEY="adoracion_app_v10";
+
+const dailyVerses=[
+ {ref:"Salmos 119:105 · RVR1909",text:"Lámpara es a mis pies tu palabra, y lumbrera a mi camino."},
+ {ref:"Salmos 145:18 · RVR1909",text:"Cercano está Jehová a todos los que le invocan."},
+ {ref:"2 Pedro 3:18 · RVR1909",text:"Antes bien, creced en la gracia y conocimiento de nuestro Señor y Salvador Jesucristo."},
+ {ref:"Juan 13:34 · RVR1909",text:"Que os améis unos á otros; como yo os he amado."},
+ {ref:"Isaías 41:10 · RVR1909",text:"No temas, que yo soy contigo; no desmayes, que yo soy tu Dios."},
+ {ref:"Filipenses 4:6-7 · RVR1909",text:"Por nada estéis afanosos, sino sean conocidas vuestras peticiones delante de Dios."},
+ {ref:"Proverbios 3:5 · RVR1909",text:"Fíate de Jehová de todo tu corazón, y no te apoyes en tu propia prudencia."}
+];
+
+function getDayOfYearIndex(){
+ const now=new Date();
+ const start=new Date(now.getFullYear(),0,0);
+ const diff=Math.floor((now-start)/86400000);
+ return diff%dailyVerses.length;
+}
+let verseOffset=0;
+function renderDailyVerse(){
+ const now=new Date();
+ const idx=(getDayOfYearIndex()+verseOffset)%dailyVerses.length;
+ const v=dailyVerses[idx];
+ document.getElementById("dailyVerseRef").textContent=v.ref;
+ document.getElementById("dailyVerseText").textContent="“"+v.text+"”";
+ document.getElementById("dailyVerseDate").textContent=now.toLocaleDateString("es-PY",{weekday:"long",day:"numeric",month:"short"});
+}
+function cycleDailyVerse(){verseOffset=(verseOffset+1)%dailyVerses.length;renderDailyVerse();}
+
+function todayISO(){
+ const d=new Date();
+ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+
+function getSundayLabel(isoDate){
+ if(isoDate){
+  const [y,m,d]=isoDate.split("-").map(Number);
+  if(y&&m&&d)return new Date(y,m-1,d).toLocaleDateString("es-PY",{weekday:"long",day:"numeric",month:"short"});
+ }
+ const now=new Date();
+ const diff=(7-now.getDay())%7;
+ const sun=new Date(now.getFullYear(),now.getMonth(),now.getDate()+diff);
+ return sun.toLocaleDateString("es-PY",{weekday:"long",day:"numeric",month:"short"});
+}
+
+function safeHttpUrl(raw){
+ if(typeof raw!=="string")return"";
+ const trimmed=raw.trim();
+ if(!trimmed)return"";
+ try{
+  const u=new URL(trimmed);
+  return (u.protocol==="https:"||u.protocol==="http:")?u.href:"";
+ }catch(e){return"";}
+}
+
+function getYouTubeIdFromUrl(raw){
+ const safe=safeHttpUrl(raw);
+ if(!safe)return null;
+ try{
+  const u=new URL(safe);
+  let id=null;
+  if(u.hostname.includes("youtu.be"))id=u.pathname.slice(1).split("/")[0];
+  else if(u.searchParams.get("v"))id=u.searchParams.get("v");
+  else{const m=u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/);id=m?m[1]:null;}
+  return id&&/^[a-zA-Z0-9_-]{6,20}$/.test(id)?id:null;
+ }catch(e){return null;}
+}
+
+const defaultTestimonies=()=>[
+ {id:"t1",author:"Camila R.",category:"Paz",date:"Hoy",body:"Pasaba semanas sin dormir por una decisión laboral. Al volver a leer Salmos y orar en voz alta, sentí una calma que no venía de las circunstancias.",comments:[{id:"c1",author:"Martín",date:"Hace 2 h",text:"Gracias por compartir, me animó mucho hoy."}]},
+ {id:"t2",author:"Diego S.",category:"Provisión",date:"Ayer",body:"Nos faltaba cubrir el alquiler y justo apareció un trabajo temporal que nos alcanzó para el mes completo y algo más.",comments:[]},
+ {id:"t3",author:"Laura G.",category:"Transformación",date:"Esta semana",body:"Dejé de responder con orgullo en casa y empecé a escuchar primero. Nuestra relación cambió de a poco con paciencia.",comments:[{id:"c2",author:"Sofía",date:"Ayer",text:"Qué buen recordatorio sobre escuchar."}]}
+];
+
+const defaultData=()=>({
+ favorites:[],qtVideos:[],submissions:[],mediaMeta:[],
+ testimonies:defaultTestimonies(),letters:[]
+});
+
+function sanitizeData(raw){
+ const base=defaultData();
+ if(!raw||typeof raw!=="object")return base;
+ if(Array.isArray(raw.favorites))base.favorites=raw.favorites.filter(x=>typeof x==="string");
+ if(Array.isArray(raw.qtVideos)){
+  base.qtVideos=raw.qtVideos
+   .filter(v=>v&&typeof v.id==="string"&&/^[a-zA-Z0-9_-]{6,20}$/.test(v.id))
+   .map(v=>({id:v.id,title:typeof v.title==="string"?v.title:"Devocional Misión QT",url:typeof v.url==="string"?v.url:`https://www.youtube.com/watch?v=${v.id}`,date:typeof v.date==="string"?v.date:""}));
+ }
+ if(Array.isArray(raw.submissions)){
+  base.submissions=raw.submissions
+   .filter(s=>s&&typeof s.id==="string"&&typeof s.title==="string")
+   .map(s=>({
+    id:s.id,speaker:typeof s.speaker==="string"?s.speaker:"Sin especificar",title:s.title,
+    type:s.type==="video"?"video":"audio",sundayDate:typeof s.sundayDate==="string"?s.sundayDate:"",
+    sundayLabel:typeof s.sundayLabel==="string"?s.sundayLabel:getSundayLabel(s.sundayDate),
+    linkOrNotes:typeof s.linkOrNotes==="string"?s.linkOrNotes:"",hasLocalFile:Boolean(s.hasLocalFile),
+    status:s.status==="published"?"published":"pending"
+   }));
+ }
+ if(Array.isArray(raw.mediaMeta)){
+  base.mediaMeta=raw.mediaMeta
+   .filter(m=>m&&typeof m.id==="string"&&(m.type==="audio"||m.type==="video"))
+   .map(m=>({
+    id:m.id,type:m.type,title:typeof m.title==="string"?m.title:"Sin título",
+    speaker:typeof m.speaker==="string"?m.speaker:"",
+    externalUrl:typeof m.externalUrl==="string"?safeHttpUrl(m.externalUrl):"",
+    edition:m.edition==="Archivo"?"Archivo":"Domingo actual",
+    sundayLabel:typeof m.sundayLabel==="string"?m.sundayLabel:getSundayLabel("")
+   }));
+ }
+ if(Array.isArray(raw.testimonios)||Array.isArray(raw.testimonies)){
+  const src=Array.isArray(raw.testimonies)?raw.testimonies:raw.testimonios;
+  base.testimonies=src.filter(t=>t&&typeof t.body==="string"&&t.body.trim()).map((t,idx)=>({
+   id:typeof t.id==="string"?t.id:"t"+Date.now()+"_"+idx,
+   author:typeof t.author==="string"&&t.author.trim()?t.author.trim():"Anónimo",
+   category:typeof t.category==="string"?t.category:"Paz",
+   date:typeof t.date==="string"?t.date:"",body:t.body.trim(),
+   comments:Array.isArray(t.comments)?t.comments.filter(c=>c&&typeof c.text==="string"&&c.text.trim()).map((c,cIdx)=>({id:typeof c.id==="string"?c.id:"c"+Date.now()+"_"+cIdx,author:typeof c.author==="string"&&c.author.trim()?c.author.trim():"Anónimo",date:typeof c.date==="string"?c.date:"",text:c.text.trim()})):[]
+  }));
+ }
+ if(Array.isArray(raw.letters)){
+  base.letters=raw.letters
+   .filter(l=>l&&typeof l.body==="string"&&l.body.trim())
+   .map((l,idx)=>({
+    id:typeof l.id==="string"?l.id:"l"+Date.now()+"_"+idx,
+    title:typeof l.title==="string"&&l.title.trim()?l.title.trim():"Carta sin título",
+    date:typeof l.date==="string"&&l.date?l.date:todayISO(),
+    body:l.body.trim(),
+    updatedAt:typeof l.updatedAt==="string"?l.updatedAt:""
+   }));
+ }
+ return base;
+}
+
+let data=(()=>{try{return sanitizeData(JSON.parse(localStorage.getItem(KEY)||"null"));}catch(e){return defaultData();}})();
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+
+let toastTimer=null;
+function notify(msg){
+ const el=document.getElementById("toast");
+ el.textContent=msg;el.classList.remove("hidden");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.add("hidden"),2500);
+}
+
+const activeUrls=new Map();
+function revokeAllObjectUrls(){for(const url of activeUrls.values())URL.revokeObjectURL(url);activeUrls.clear();}
+
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+ window.scrollTo(0,0);
+ if(id!=="predicacion"&&id!=="favoritos")revokeAllObjectUrls();
+ if(id==="favoritos")renderFavorites();
+ if(id==="mision")renderQTVideos();
+ if(id==="testimonios")renderTestimonies();
+ if(id==="cartas")renderLetters();
+ if(id==="predicacion")renderPreachings();
+ if(id==="flujo")renderWorkflow();
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("adoracion_theme",document.body.classList.contains("dark")?"dark":"light");
+ document.getElementById("themeBtn").textContent=document.body.classList.contains("dark")?"☀️":"🌙";
+}
+if(localStorage.getItem("adoracion_theme")==="dark"){document.body.classList.add("dark");document.getElementById("themeBtn").textContent="☀️";}
+
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function escapeJS(s){return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/\n/g," ");}
+
+/* CARTAS PERSONALES A DIOS (PRIVADAS) */
+function resetLetterForm(){
+ document.getElementById("letterEditId").value="";
+ document.getElementById("letterTitle").value="";
+ document.getElementById("letterDate").value=todayISO();
+ document.getElementById("letterBody").value="";
+ document.getElementById("letterFormTitle").textContent="Escribir una carta";
+ document.getElementById("letterEditBadge").style.display="none";
+}
+function saveLetter(){
+ const editId=document.getElementById("letterEditId").value.trim();
+ const title=document.getElementById("letterTitle").value.trim()||"Carta sin título";
+ const date=document.getElementById("letterDate").value||todayISO();
+ const body=document.getElementById("letterBody").value.trim();
+ if(!body){notify("Escribí tu carta antes de guardar.");return;}
+ const nowLabel=new Date().toLocaleDateString("es-PY");
+ if(editId){
+  const item=data.letters.find(l=>l.id===editId);
+  if(item){item.title=title;item.date=date;item.body=body;item.updatedAt=nowLabel;}
+  notify("Carta actualizada en tu diario privado.");
+ }else{
+  data.letters.unshift({id:"l"+Date.now(),title,date,body,updatedAt:nowLabel});
+  notify("Carta guardada en tu diario privado.");
+ }
+ save();resetLetterForm();renderLetters();
+}
+function editLetter(id){
+ const item=data.letters.find(l=>l.id===id);
+ if(!item)return;
+ document.getElementById("letterEditId").value=item.id;
+ document.getElementById("letterTitle").value=item.title;
+ document.getElementById("letterDate").value=item.date||todayISO();
+ document.getElementById("letterBody").value=item.body;
+ document.getElementById("letterFormTitle").textContent="Editar carta";
+ document.getElementById("letterEditBadge").style.display="inline-flex";
+ document.getElementById("letterTitle").scrollIntoView({behavior:"smooth",block:"center"});
+}
+function deleteLetter(id){
+ if(!confirm("¿Borrar esta carta de forma permanente?"))return;
+ data.letters=data.letters.filter(l=>l.id!==id);
+ if(document.getElementById("letterEditId").value===id)resetLetterForm();
+ save();notify("Carta eliminada.");renderLetters();
+}
+function renderLetters(){
+ const q=(document.getElementById("letterSearch")?.value||"").trim().toLowerCase();
+ const list=q
+  ?data.letters.filter(l=>l.title.toLowerCase().includes(q)||l.body.toLowerCase().includes(q))
+  :data.letters;
+ document.getElementById("letterCount").textContent=String(data.letters.length);
+ const box=document.getElementById("letterList");
+ if(!list.length){
+  box.innerHTML=q
+   ?'<div class="empty">✉️<p>No hay cartas que coincidan con la búsqueda.</p></div>'
+   :'<div class="empty">✉️<p>Todavía no escribiste cartas. Este espacio es solo tuyo.</p></div>';
+  return;
+ }
+ box.innerHTML=list.map(l=>`
+  <div class="card">
+   <div class="row space">
+    <div>
+     <strong>${escapeHTML(l.title)}</strong>
+     <p class="small muted" style="margin:3px 0 0">${escapeHTML(l.date)}${l.updatedAt?` · Guardada ${escapeHTML(l.updatedAt)}`:""}</p>
+    </div>
+    <span class="badge">Privada</span>
+   </div>
+   <p class="letter-body">${escapeHTML(l.body)}</p>
+   <div class="row" style="margin-top:12px">
+    <button class="secondary" onclick="editLetter('${escapeJS(l.id)}')">Editar</button>
+    <button class="danger" onclick="deleteLetter('${escapeJS(l.id)}')">Borrar</button>
+   </div>
+  </div>`).join("");
+}
+
+/* TESTIMONIOS */
+function addTestimony(){
+ const author=document.getElementById("testAuthor").value.trim()||"Anónimo";
+ const category=document.getElementById("testCategory").value;
+ const body=document.getElementById("testBody").value.trim();
+ if(!body){notify("Escribí tu testimonio antes de publicar.");return;}
+ data.testimonies.unshift({id:"t"+Date.now(),author,category,date:new Date().toLocaleDateString("es-PY"),body,comments:[]});
+ save();
+ document.getElementById("testAuthor").value="";document.getElementById("testBody").value="";
+ notify("Testimonio publicado.");renderTestimonies();
+}
+function addComment(testId){
+ const box=Array.from(document.querySelectorAll("[data-comment-input]")).find(el=>el.dataset.commentInput===testId);
+ const authorBox=Array.from(document.querySelectorAll("[data-comment-author]")).find(el=>el.dataset.commentAuthor===testId);
+ if(!box)return;
+ const text=box.value.trim();const author=(authorBox?.value.trim())||"Anónimo";
+ if(!text){notify("Escribí un comentario.");return;}
+ const t=data.testimonies.find(x=>x.id===testId);if(!t)return;
+ t.comments.push({id:"c"+Date.now(),author,date:new Date().toLocaleDateString("es-PY"),text});
+ save();notify("Comentario agregado.");renderTestimonies();
+}
+function renderTestimonies(){
+ const box=document.getElementById("testimonyList");
+ if(!data.testimonies.length){box.innerHTML='<div class="empty">💬<p>Todavía no hay testimonios.</p></div>';return;}
+ box.innerHTML=data.testimonies.map(t=>`
+  <div class="card">
+   <div class="row space"><div><strong>${escapeHTML(t.author)}</strong> <span class="small muted">${escapeHTML(t.date||"")}</span></div><span class="badge">${escapeHTML(t.category)}</span></div>
+   <p style="color:var(--text);margin-top:10px">${escapeHTML(t.body)}</p>
+   <div class="comments-box">
+    <strong>Comentarios (${t.comments.length})</strong>
+    <div style="margin-top:8px">${t.comments.length?t.comments.map(c=>`<div class="comment-item"><strong>${escapeHTML(c.author)}</strong> <span class="small muted">${escapeHTML(c.date||"")}</span><p>${escapeHTML(c.text)}</p></div>`).join(""):`<p class="small muted">Sé el primero en comentar.</p>`}</div>
+    <div class="row" style="margin-top:8px">
+     <input data-comment-author="${escapeHTML(t.id)}" placeholder="Tu nombre (opcional)" style="flex:1;min-width:140px;margin:0">
+     <input data-comment-input="${escapeHTML(t.id)}" placeholder="Escribí un comentario..." style="flex:2;min-width:200px;margin:0">
+     <button class="secondary" onclick="addComment('${escapeJS(t.id)}')">Comentar</button>
+    </div>
+   </div>
+  </div>`).join("");
+}
+
+/* MISIÓN QT */
+function openChannel(){window.open(CHANNEL_URL,"_blank","noopener");}
+function playQT(id,title){
+ if(!/^[a-zA-Z0-9_-]{6,20}$/.test(id))return;
+ document.getElementById("qtPlayerBox").classList.remove("hidden");document.getElementById("qtPlayingTitle").textContent=title;
+ document.getElementById("qtExternalLink").href=`https://www.youtube.com/watch?v=${id}`;
+ document.getElementById("qtPlayer").innerHTML=location.protocol==="file:"?`<p class="small muted">En archivos locales (<code>file://</code>) YouTube puede bloquear el reproductor embebido. Usá «Abrir en YouTube ↗».</p>`:`<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="Video Misión QT" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+}
+function closeQTPlayer(){document.getElementById("qtPlayer").innerHTML="";document.getElementById("qtPlayerBox").classList.add("hidden");}
+function renderQTVideos(){
+ const box=document.getElementById("qtVideos");
+ if(!data.qtVideos.length){box.innerHTML='<div class="empty">📖<p>Todavía no hay videos guardados.</p></div>';return;}
+ box.innerHTML=data.qtVideos.map((v,i)=>`<div class="card"><div class="row space"><strong>${escapeHTML(v.title)}</strong><span class="badge">${escapeHTML(v.date)}</span></div><div class="row" style="margin-top:12px"><button onclick="playQT('${escapeJS(v.id)}','${escapeJS(v.title)}')">▶ Reproducir</button><button class="secondary" onclick="removeQT(${i})">Eliminar</button></div></div>`).join("");
+}
+function removeQT(i){if(confirm("¿Eliminar este video?")){data.qtVideos.splice(i,1);save();renderQTVideos();}}
+
+/* INDEXEDDB */
+function openMediaDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open("adoracion_media_db",1);req.onupgradeneeded=()=>req.result.createObjectStore("files",{keyPath:"id"});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function putFile(id,blob){const db=await openMediaDB();return new Promise((resolve,reject)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").put({id,blob});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+async function getFile(id){const db=await openMediaDB();return new Promise((resolve,reject)=>{const req=db.transaction("files","readonly").objectStore("files").get(id);req.onsuccess=()=>resolve(req.result?req.result.blob:null);req.onerror=()=>reject(req.error);});}
+async function deleteFile(id){const db=await openMediaDB();return new Promise((resolve,reject)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});}
+async function getObjectUrl(id){if(activeUrls.has(id))return activeUrls.get(id);const blob=await getFile(id);if(!blob)return"";const url=URL.createObjectURL(blob);activeUrls.set(id,url);return url;}
+function findSlot(prefix,id){return Array.from(document.querySelectorAll(`[data-slot="${prefix}"]`)).find(el=>el.dataset.id===id)||null;}
+
+function buildMediaPlayerHTML(meta,localUrl,wide=false){
+ const style=wide?'style="width:100%"':'';
+ const vStyle=wide?'style="width:100%;border-radius:15px"':'';
+ if(localUrl){
+  return meta.type==="audio"
+   ?`<audio controls src="${localUrl}" ${style}></audio>`
+   :`<video controls playsinline src="${localUrl}" ${vStyle}></video>`;
+ }
+ const extUrl=safeHttpUrl(meta.externalUrl||"");
+ if(!extUrl)return `<p class="small muted">Archivo local no disponible en este navegador.</p>`;
+ const ytId=getYouTubeIdFromUrl(extUrl);
+ if(ytId){
+  const embed=location.protocol==="file:"
+   ?`<p class="small muted">En <code>file://</code> YouTube puede bloquear el reproductor embebido.</p>`
+   :`<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0" title="Predicación" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  return `${embed}<div class="row" style="margin-top:8px"><a class="btn secondary" href="${escapeHTML(extUrl)}" target="_blank" rel="noopener">Abrir en YouTube ↗</a></div>`;
+ }
+ const mediaTag=meta.type==="audio"
+  ?`<audio controls src="${escapeHTML(extUrl)}" ${style}></audio>`
+  :`<video controls playsinline src="${escapeHTML(extUrl)}" ${vStyle}></video>`;
+ return `${mediaTag}<div class="row" style="margin-top:8px"><a class="btn secondary" href="${escapeHTML(extUrl)}" target="_blank" rel="noopener">Abrir enlace ↗</a></div>`;
+}
+
+/* FLUJO DOMINICAL */
+function buildBriefText(){
+ const speaker=document.getElementById("subSpeaker").value.trim()||"Sin especificar";
+ const title=document.getElementById("subTitle").value.trim()||"Sin título";
+ const date=getSundayLabel(document.getElementById("subDate").value);
+ const fmt=document.getElementById("subFormat").value;
+ const link=document.getElementById("subLinkOrNotes").value.trim()||"Adjunto en canal privado";
+ return `Envío Predicación Dominical · ADORACIÓN\n- Predicador: ${speaker}\n- Título: ${title}\n- Domingo: ${date}\n- Formato: ${fmt}\n- Enlace/Notas: ${link}`;
+}
+async function copySubmissionBrief(){
+ const text=buildBriefText();
+ try{await navigator.clipboard.writeText(text);notify("Ficha copiada para enviar a los pastores.");}
+ catch(e){notify("No se pudo copiar automáticamente; revisá el formulario.");}
+}
+async function submitForReview(){
+ const speaker=document.getElementById("subSpeaker").value.trim()||"Sin especificar";
+ const title=document.getElementById("subTitle").value.trim();
+ const sundayDate=document.getElementById("subDate").value;
+ const type=document.getElementById("subFormat").value;
+ const linkOrNotes=document.getElementById("subLinkOrNotes").value.trim();
+ const file=document.getElementById("subFile").files[0];
+ if(!title){notify("Completá el título del mensaje.");return;}
+ if(file){
+  if(!file.type.startsWith(type+"/")){notify("El archivo no coincide con el formato seleccionado.");return;}
+  if(file.size>15*1024*1024){notify("El archivo supera 15 MB.");return;}
+ }
+ const id="p"+Date.now();
+ if(file){
+  try{await putFile(id,file);}
+  catch(e){notify("No se pudo guardar el archivo en IndexedDB.");return;}
+ }
+ data.submissions.unshift({
+  id,speaker,title,type,sundayDate,sundayLabel:getSundayLabel(sundayDate),
+  linkOrNotes,hasLocalFile:Boolean(file),status:"pending"
+ });
+ save();
+ document.getElementById("subTitle").value="";document.getElementById("subLinkOrNotes").value="";document.getElementById("subFile").value="";
+ notify("Enviado a revisión pastoral.");renderWorkflow();
+}
+async function publishSubmission(id){
+ const idx=data.submissions.findIndex(s=>s.id===id);if(idx===-1)return;
+ const s=data.submissions[idx];
+ data.mediaMeta.forEach(m=>{if(m.edition==="Domingo actual")m.edition="Archivo";});
+ data.mediaMeta.unshift({
+  id:s.id,type:s.type,title:s.title,speaker:s.speaker,
+  externalUrl:safeHttpUrl(s.linkOrNotes),edition:"Domingo actual",sundayLabel:s.sundayLabel
+ });
+ s.status="published";save();
+ notify("Publicado como predicación dominical.");renderWorkflow();renderPreachings();
+}
+async function removeSubmission(id){
+ if(!confirm("¿Eliminar este envío de la cola?"))return;
+ const s=data.submissions.find(x=>x.id===id);
+ if(s?.hasLocalFile)await deleteFile(id);
+ data.submissions=data.submissions.filter(x=>x.id!==id);
+ save();renderWorkflow();
+}
+function renderWorkflow(){
+ const pendingBox=document.getElementById("pendingList");
+ const pending=data.submissions.filter(s=>s.status==="pending");
+ pendingBox.innerHTML=pending.length?pending.map(s=>`
+  <div class="card">
+   <div class="row space"><strong>${escapeHTML(s.title)}</strong><span class="badge pending">Pendiente de revisión</span></div>
+   <p class="small muted" style="margin:6px 0">${escapeHTML(s.speaker)} · ${escapeHTML(s.sundayLabel)} · ${s.type}${s.hasLocalFile?" · Archivo local":""}</p>
+   ${s.linkOrNotes?`<p class="small">Enlace/Notas: ${escapeHTML(s.linkOrNotes)}</p>`:""}
+   <div class="row" style="margin-top:10px">
+    <button class="ok" onclick="publishSubmission('${escapeJS(s.id)}')">Publicar como domingo actual</button>
+    <button class="secondary" onclick="removeSubmission('${escapeJS(s.id)}')">Descartar</button>
+   </div>
+  </div>`).join(""):'<div class="empty"><p>No hay envíos pendientes.</p></div>';
+
+ const pubBox=document.getElementById("publishedList");
+ pubBox.innerHTML=data.mediaMeta.length?data.mediaMeta.map(m=>`
+  <div class="card row space">
+   <div><strong>${escapeHTML(m.title)}</strong><p class="small muted">${escapeHTML(m.speaker||"")} · ${escapeHTML(m.edition)} · ${escapeHTML(m.sundayLabel||"")}${m.externalUrl?" · Enlace externo":""}</p></div>
+   <button class="danger" onclick="deletePublished('${escapeJS(m.id)}')">Quitar</button>
+  </div>`).join(""):'<div class="empty"><p>Todavía no hay predicaciones publicadas.</p></div>';
+}
+async function deletePublished(id){
+ if(!confirm("¿Quitar esta predicación publicada?"))return;
+ await deleteFile(id);
+ if(activeUrls.has(id)){URL.revokeObjectURL(activeUrls.get(id));activeUrls.delete(id);}
+ data.mediaMeta=data.mediaMeta.filter(m=>m.id!==id);data.favorites=data.favorites.filter(x=>x!==id);
+ save();renderWorkflow();renderPreachings();renderFavorites();
+}
+
+/* PREDICACIÓN DOMINICAL */
+async function renderPreachings(){
+ const currentSunday=data.mediaMeta.find(m=>m.edition==="Domingo actual")||data.mediaMeta[0]||null;
+ const sTitle=document.getElementById("sundayTitle"),sMeta=document.getElementById("sundayMeta"),sPlayer=document.getElementById("sundayPlayer");
+ if(currentSunday){
+  sTitle.textContent=currentSunday.title;
+  sMeta.textContent=`${currentSunday.speaker?currentSunday.speaker+" · ":""}${currentSunday.sundayLabel||"Domingo"} · ${currentSunday.type==="audio"?"Audio":"Video"}`;
+  const url=await getObjectUrl(currentSunday.id);
+  sPlayer.innerHTML=buildMediaPlayerHTML(currentSunday,url,true);
+ }else{
+  sTitle.textContent="Esperando predicación dominical";
+  sMeta.textContent="Registrá un envío y publicalo desde «Flujo dominical».";
+  sPlayer.innerHTML="";
+ }
+ const filter=document.getElementById("sundayFilter")?.value||"Todos";
+ const list=filter==="Todos"?data.mediaMeta:data.mediaMeta.filter(m=>m.edition===filter);
+ const box=document.getElementById("preachingList");
+ if(!list.length){box.innerHTML='<div class="empty">🎙️<p>Todavía no hay predicaciones en este filtro.</p></div>';return;}
+ box.innerHTML=list.map(m=>`<div class="card media-card"><div class="media-cover">${m.type==="audio"?"🎙️":"🎬"}</div><div class="row space"><strong>${escapeHTML(m.title)}</strong><button class="secondary" onclick="toggleFavorite('${escapeJS(m.id)}')">${data.favorites.includes(m.id)?"♥":"♡"}</button></div><div class="row" style="margin-top:6px"><span class="badge">${escapeHTML(m.edition||"Domingo actual")}</span><span class="small muted">${escapeHTML(m.sundayLabel||"")}</span></div><div data-slot="preach" data-id="${escapeHTML(m.id)}"><p class="small muted">Cargando...</p></div></div>`).join("");
+ for(const m of list){
+  const url=await getObjectUrl(m.id);const slot=findSlot("preach",m.id);if(!slot)continue;
+  slot.innerHTML=buildMediaPlayerHTML(m,url,false);
+ }
+}
+
+function toggleFavorite(id){if(data.favorites.includes(id))data.favorites=data.favorites.filter(x=>x!==id);else data.favorites.push(id);save();renderPreachings();renderFavorites();}
+async function renderFavorites(){
+ const box=document.getElementById("favoriteList");
+ const list=data.mediaMeta.filter(m=>data.favorites.includes(m.id));
+ if(!list.length){box.innerHTML='<div class="empty">♡<p>Todavía no guardaste predicaciones favoritas.</p></div>';return;}
+ box.innerHTML=list.map(m=>`<div class="card"><strong>${escapeHTML(m.title)}</strong><p>${escapeHTML(m.edition||"Domingo actual")} · ${escapeHTML(m.sundayLabel||"")}</p><div data-slot="fav" data-id="${escapeHTML(m.id)}"></div><button class="secondary" style="margin-top:8px" onclick="toggleFavorite('${escapeJS(m.id)}')">Quitar de favoritos</button></div>`).join("");
+ for(const m of list){const url=await getObjectUrl(m.id);const slot=findSlot("fav",m.id);if(slot)slot.innerHTML=buildMediaPlayerHTML(m,url,false);}
+}
+
+/* RESPALDO JSON */
+function exportBackup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="adoracion-respaldo.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify("Respaldo exportado.");}
+function importBackup(ev){
+ const file=ev.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{try{data=sanitizeData(JSON.parse(reader.result));save();revokeAllObjectUrls();renderQTVideos();renderTestimonies();renderLetters();renderPreachings();renderWorkflow();notify("Respaldo importado.");}catch(e){notify("Archivo JSON inválido.");}ev.target.value="";};
+ reader.readAsText(file);
+}
+
+/* INICIO */
+document.getElementById("letterDate").value=todayISO();
+renderDailyVerse();
+renderQTVideos();
+renderTestimonies();
+renderLetters();
+renderPreachings();
+renderWorkflow();
+</script>
+</body>
+</html>
